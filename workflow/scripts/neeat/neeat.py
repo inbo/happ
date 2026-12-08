@@ -23,6 +23,9 @@ def concat_files(files, has_header=True):
         header = None
     for i, f in enumerate(files):
         _df = pd.read_csv(f, sep="\t", index_col=0, header=header)
+        if _df.empty:
+          print(f"WARNING: {f} is empty!\n\tSkipping!")
+          continue
         if has_header:
             if i == 0:
                 cols = _df.columns
