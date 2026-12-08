@@ -38,6 +38,8 @@ set-threads:
   run_opticlust: 10
 
 set-resources:
+  chimera_samplewise:
+    runtime: 1200
   raxml_evaluate:
     runtime: 3600
   epa_ng:
